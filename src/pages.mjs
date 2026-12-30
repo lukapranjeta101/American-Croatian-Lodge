@@ -143,7 +143,7 @@ ${feature({
   link: ['events.html', 'Learn more'], phrase: 'Every family, every feast.',
 })}
 ${feature({
-  id: 'rooms', script: 'The Halls', line: 'One grand, one intimate', big: ['wisteria', { pos: '50% 80%' }], small: ['crowd'],
+  id: 'rooms', script: 'The Halls', line: 'One grand, one intimate', big: ['wisteria', { pos: '50% 80%' }], small: ['goldChairs', { pos: '36% 50%' }],
   text: `<p><b>Main Hall</b> seats up to ${L.mainHall}, with a full stage, a bar and a wide dance floor.</p><p><b>West End Hall</b> seats up to ${L.westHall}, with a dance floor and stage of its own.</p>`,
   link: ['weddings.html#halls', 'See both halls'],
 })}

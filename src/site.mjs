@@ -28,6 +28,7 @@ export const photos = {
   fog: 'A couple dancing in low fog on the Main Hall dance floor',
   exterior: 'The brick front of the lodge, with the Croatian crest over the entrance and the American and Croatian flags on the lawn',
   wisteria: 'A long table with gold chairs in front of the stage, under hanging wisteria flowers',
+  goldChairs: 'Round tables with blush linens, gold chairs and purple and pink flowers',
   mainHall: 'The Main Hall set with long tables under string lights',
   westHall: 'West End Hall set with round tables and white chair covers',
   crowd: 'A full house seated for a meal in the Main Hall',

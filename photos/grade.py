@@ -9,6 +9,7 @@ from PIL import Image, ImageFilter
 # sat: color strength. cool/warm nudges come after. grain hides smoothing.
 P = {
  'exterior':   dict(wb=.20, lift=1.32, con=.10, sat=1.08, warm=.015),
+ 'wisteria':   dict(wb=.10, lift=1.00, con=.04, sat=1.04),
  'mainHall':   dict(wb=.75, lift=1.24, con=.08, sat=1.06, warm=.015),
  'westHall':   dict(wb=.85, lift=1.50, con=.20, sat=1.10, warm=.02),
  'evening':    dict(wb=.48, lift=1.32, con=.06, sat=.88),

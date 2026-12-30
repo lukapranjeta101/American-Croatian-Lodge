@@ -6,7 +6,7 @@
 
 ## Photos
 
-- `photos/original`: files from the lodge's previous website, untouched, plus the building photo (`exterior`)
+- `photos/original`: files from the lodge's previous website, untouched, plus the building (`exterior`) and hanging flowers (`wisteria`) photos
 - `photos/enhanced`: 4x versions made on a Mac with Apple's super-resolution model (`photos/enhance.swift`)
 - `src/img`: color-corrected files the site uses, made by `python3 photos/grade.py photos/enhanced src/img`
 

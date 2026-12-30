@@ -77,5 +77,5 @@ if __name__ == '__main__':
     src, out = map(Path, sys.argv[1:3]); out.mkdir(parents=True, exist_ok=True)
     with Pool(5) as pool:
         sizes = dict(pool.imap(one, [(src / f'{k}.jpg', out) for k in P]))
-    (out.parent / 'photo-sizes.json').write_text(json.dumps(sizes, indent=1))
+    (out.parent / 'src' / 'photo-sizes.json').write_text(json.dumps(sizes, indent=1))
     print(len(sizes), 'photos')

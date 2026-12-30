@@ -1,10 +1,11 @@
-import { mkdirSync, writeFileSync, copyFileSync, cpSync } from 'node:fs';
+import { writeFileSync, copyFileSync } from 'node:fs';
 import { lodge as L } from './src/site.mjs';
 import { pages } from './src/pages.mjs';
 
-// Where this build will live. Any address other than the lodge's own is a preview, hidden from search engines.
+// Where the site lives now. While this isn't the lodge's own address, search engines are told to skip it.
+// At launch, change `site` to `home` and rebuild.
 const home = 'https://www.croatianlodge.com/';
-const site = process.env.SITE || home;
+const site = 'https://lukapranjeta101.github.io/American-Croatian-Lodge/';
 
 const nav = [['index.html', 'Home'], ['weddings.html', 'Weddings'], ['events.html', 'Parties and events'], ['index.html#rooms', 'The halls'], ['heritage.html', 'Our heritage'], ['contact.html', 'Contact']];
 const checks = [...Array(25)].map((_, i) => i % 2 ? '' : `<path d="M${i % 5} ${i / 5 | 0}h1v1h-1z"/>`).join('');
@@ -74,9 +75,7 @@ ${p.plain ? '' : `<div class="quick caps"><a href="tel:${L.tel}">Call the lodge<
 </html>
 `;
 
-mkdirSync('dist', { recursive: true });
-for (const p of pages) writeFileSync(`dist/${p.file}`, layout(p));
-for (const f of ['style.css', 'main.js']) copyFileSync(`src/${f}`, `dist/${f}`);
-writeFileSync('dist/icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5 5" fill="#4d1021"><path fill="#fff" d="M0 0h5v5H0z"/>${checks}</svg>`);
-cpSync('src/img', 'dist/img', { recursive: true });
-console.log(`Built ${pages.length} pages into dist/`);
+for (const p of pages) writeFileSync(p.file, layout(p));
+for (const f of ['style.css', 'main.js']) copyFileSync(`src/${f}`, f);
+writeFileSync('icon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5 5" fill="#4d1021"><path fill="#fff" d="M0 0h5v5H0z"/>${checks}</svg>`);
+console.log(`Built ${pages.length} pages`);

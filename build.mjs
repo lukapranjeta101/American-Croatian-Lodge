@@ -2,12 +2,16 @@ import { mkdirSync, writeFileSync, copyFileSync, cpSync } from 'node:fs';
 import { lodge as L } from './src/site.mjs';
 import { pages } from './src/pages.mjs';
 
+// Where this build will live. Any address other than the lodge's own is a preview, hidden from search engines.
+const home = 'https://www.croatianlodge.com/';
+const site = process.env.SITE || home;
+
 const nav = [['index.html', 'Home'], ['weddings.html', 'Weddings'], ['events.html', 'Parties and events'], ['index.html#rooms', 'The halls'], ['heritage.html', 'Our heritage'], ['contact.html', 'Contact']];
 const checks = [...Array(25)].map((_, i) => i % 2 ? '' : `<path d="M${i % 5} ${i / 5 | 0}h1v1h-1z"/>`).join('');
 const mark = `<svg class="mark" viewBox="-.2 -.2 5.4 5.4" aria-hidden="true">${checks}<path class="edge" d="M0 0h5v5H0z"/></svg>`;
 const schema = {
   '@context': 'https://schema.org', '@type': 'EventVenue', name: L.name, telephone: L.tel, email: L.email,
-  url: 'https://www.croatianlodge.com/', maximumAttendeeCapacity: L.mainHall, sameAs: [L.instagram, L.facebook],
+  url: home, maximumAttendeeCapacity: L.mainHall, sameAs: [L.instagram, L.facebook],
   address: { '@type': 'PostalAddress', streetAddress: L.street, addressLocality: 'Eastlake', addressRegion: 'OH', postalCode: '44095', addressCountry: 'US' },
 };
 const links = (current) => nav.map(([h, t]) => `<a href="${h}"${h === current ? ' aria-current="page"' : ''}>${t}</a>`).join('\n      ');
@@ -21,7 +25,7 @@ const layout = (p) => `<!doctype html>
 <meta name="description" content="${p.description}">
 <meta property="og:title" content="${p.title}">
 <meta property="og:description" content="${p.description}">
-<meta property="og:image" content="https://www.croatianlodge.com/img/share.jpg">
+<meta property="og:image" content="${site}img/share.jpg">${site === home ? '' : '\n<meta name="robots" content="noindex">'}
 <meta name="theme-color" content="#4d1021">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">

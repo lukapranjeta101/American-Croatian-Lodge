@@ -17,7 +17,7 @@ export const lodge = {
   westHall: 250,
 };
 
-// Each photo's description. The files live in src/img, made from photos/original (see README.md).
+// Each photo's description. The files live in img, made from photos/original (see README.md).
 
 export const photos = {
   firstDance: 'A couple sharing their first dance while guests watch from their tables',

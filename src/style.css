@@ -72,6 +72,8 @@ html:has(.drawer[open]) { overflow: hidden; }
 .hero img, .banner > img, .moment > img { position: absolute; inset: 0; z-index: -2; }
 .hero::before, .banner::before, .moment::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(28 12 14 / .45); }
 .hero::before { background: linear-gradient(rgb(28 12 14 / .6), rgb(28 12 14 / .38) 45%, rgb(28 12 14 / .5)); }
+/* Outdoor opening: lighter in the middle so the building shows, headline down on the lawn */
+.hero.open::before { background: linear-gradient(rgb(28 12 14 / .62), rgb(28 12 14 / .12) 38%, rgb(28 12 14 / .12) 55%, rgb(28 12 14 / .5) 72%); }
 .hero { min-height: max(34rem, 100svh); place-items: center; }
 .hero.short { min-height: max(30rem, 78svh); }
 .hero h1 { color: #fff; font-size: clamp(2.2rem, 4.1vw, 4.2rem); line-height: 1.24; padding: 9rem var(--edge) 6rem; }
@@ -294,6 +296,10 @@ pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
   .quick a { display: grid; place-items: center; min-height: 3.4rem; text-decoration: none; letter-spacing: .06em; }
   .quick a + a { border-left: 1px solid rgb(255 255 255 / .35); }
   .quick a:focus-visible { outline-offset: -6px; }
+}
+@media (min-width: 40.01rem) and (min-height: 30.01rem) {
+  .hero.open { align-items: end; }
+  .hero.open h1 { padding-bottom: 10.4rem; }
 }
 /* Phones held sideways */
 @media (max-height: 30rem) and (orientation: landscape) {

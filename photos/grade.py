@@ -8,6 +8,7 @@ from PIL import Image, ImageFilter
 # wb: how far to pull the table linens to white. lift: brighten midtones. con: contrast.
 # sat: color strength. cool/warm nudges come after. grain hides smoothing.
 P = {
+ 'exterior':   dict(wb=.20, lift=1.32, con=.10, sat=1.08, warm=.015),
  'mainHall':   dict(wb=.75, lift=1.24, con=.08, sat=1.06, warm=.015),
  'westHall':   dict(wb=.85, lift=1.50, con=.20, sat=1.10, warm=.02),
  'evening':    dict(wb=.48, lift=1.32, con=.06, sat=.88),
@@ -28,7 +29,7 @@ P = {
 }
 # Upright crops for phone screens: how far across the photo to look, in percent.
 # Keep these in step with the hero positions in src/pages.mjs.
-TALL = {'mainHall': 50, 'fog': 50, 'navyGold': 30, 'archive': 50}
+TALL = {'exterior': 35, 'fog': 50, 'navyGold': 30, 'archive': 50}
 SIZES, LONG_EDGE = (640, 1200, 2000), 2800
 lum = lambda a: a @ np.array([.2126, .7152, .0722], np.float32)
 

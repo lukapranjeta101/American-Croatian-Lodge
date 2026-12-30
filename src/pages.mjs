@@ -20,8 +20,8 @@ const arrow = '<svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle 
 const go = (href, text) => `<a class="go caps" href="${href}"><span>${text}</span>${arrow}</a>`;
 const ghost = (text) => `<p class="ghost" aria-hidden="true"><span>${text}</span></p>`;
 
-const hero = (lines, photo, { pos, link, short } = {}) => `
-<section class="hero${short ? ' short' : ''}">
+const hero = (lines, photo, { pos, link, short, open } = {}) => `
+<section class="hero${short ? ' short' : ''}${open ? ' open' : ''}">
   <picture><source media="(max-width: 40rem) and (orientation: portrait)" srcset="img/${photo}-tall.webp">${img(photo, { box: 'full', pos })}</picture>
   <h1>${lines.map((l) => `<span>${l}</span>`).join(' ')}</h1>
   ${link ? `<a class="round caps" href="${link[0]}">${link[1]}</a>` : ''}
@@ -93,7 +93,7 @@ export const pages = [
     title: 'American Croatian Lodge | Wedding and banquet halls in Eastlake, Ohio',
     description: `Two banquet halls near Lake Erie in Eastlake, Ohio, for weddings, parties, fundraisers and cultural celebrations of up to ${L.mainHall} guests. Everyone is welcome.`,
     body: `
-${hero(['Built by Croatians', 'Open to every family'], 'mainHall', { pos: '50% 40%', link: ['weddings.html', 'Explore weddings'] })}
+${hero(['Built by Croatians', 'Open to every family'], 'exterior', { pos: '35% 60%', open: true, link: ['weddings.html', 'Explore weddings'] })}
 <section class="intro">
   ${crest}
   <div class="intro-grid">
